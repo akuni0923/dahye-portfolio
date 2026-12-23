@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="default-src 'none';img-src 'self' data:;media-src data:;style-src 'unsafe-inline';script-src 'unsafe-inline'" http-equiv="Content-Security-Policy"/>
+<title>Coding Goling — Coding practice API · Dahye Lee</title>
+<style>
+:root{--b:#2458ff;--ink:#151515;--mute:#545c6c;--paper:#f0f2f5;--line:#dce0e7;--mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;--head:Sora,'Helvetica Neue',Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 Inter,'Helvetica Neue',Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,select,input{font:inherit;cursor:pointer}button,select{background:white;color:inherit;border:1px solid var(--line);border-radius:8px;padding:9px 15px;font-size:14px;font-weight:600}button:hover,a:hover,summary:hover{color:var(--b)}:focus-visible{outline:3px solid #7694ff;outline-offset:3px}button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}.wrap{width:min(1280px,100% - 80px);margin:auto}.row,header,.controls,.legend,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}header{height:76px}.brand{font:800 29px var(--head);letter-spacing:-1.7px}.brand span,.blue{color:var(--b)}header nav{display:flex;align-items:center;gap:30px;font-size:14px;font-weight:600}.kicker,.number,.tag,.meta,.micro,.index,.legend,dt,.flag{font:500 12px/1.5 var(--mono);letter-spacing:.055em}.kicker,.number,.index,dt,.flag{text-transform:uppercase}.kicker,.number{color:var(--b);font-weight:600}.kicker:before,.number:before{content:'';display:inline-block;width:23px;height:2px;background:var(--b);vertical-align:middle;margin:0 10px 3px 0}.flag{color:var(--mute);font-size:11px;border:1px solid var(--line);padding:5px 9px;border-radius:6px}#track{height:3px;background:var(--b);position:fixed;inset:0 0 auto;z-index:8;width:0}.rule{border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns: .91fr 1.09fr;gap:5%;align-items:center;padding:clamp(56px,6.3vw,95px) 0 64px}h1,h2,h3,h4,p,figure,dl,dd{margin:0}h1,h2,h3,h4{font-family:var(--head);line-height:1.13;letter-spacing:-.029em}h1{font-size:clamp(82px,8.3vw,126px);letter-spacing:-.052em;margin:18px 0 14px;line-height:1;font-weight:750}h1 i{color:var(--b);font-style:normal;margin:0 .055em}h2{font-size:clamp(27px,2.55vw,39px)}p{color:var(--mute);max-width:72ch}.lead{font-size:clamp(17px,1.36vw,20px);margin:20px 0 26px;line-height:1.55}.cta{display:inline-flex;align-items:center;gap:22px;background:var(--b);color:white;padding:12px 20px;font-size:15px;font-weight:600;border-radius:9px}.cta:hover{background:#123ccf;color:white}.cta span{font-size:20px;line-height:1}.hero .actions{display:flex;align-items:center;gap:26px;flex-wrap:wrap}.actions a+a{font-size:15px;font-weight:600}.mock{background:var(--paper);padding:clamp(20px,2.8vw,44px);border-radius:20px}.frame{background:#151515;color:white;border-radius:13px;overflow:hidden;box-shadow:0 12px 24px #17233926,0 2px 5px #17233916}.frame .row{padding:11px 18px;font-size:11px}.frame .micro{color:#e1e2e4;font-size:11px}.frame img,video,.framepic{width:100%;display:block;aspect-ratio:16/9;object-fit:contain}.previewbar{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:8px}.previewbar strong{font-size:14px}.arrows{display:flex;gap:8px}.arrows button{border-radius:50%;padding:0;width:36px;height:36px;font-size:19px;line-height:1}.arrows button:hover{background:var(--b);color:white}.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:24px}.tag{font-size:11px;letter-spacing:0;color:var(--mute);border:1px solid var(--line);padding:4px 9px;border-radius:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);padding:31px 0;border-block:1px solid var(--line)}.stats>div{padding-left:12%;border-left:1px solid var(--line)}.stats>div:first-child{padding-left:0;border:0}.stats strong{font:700 clamp(30px,3.2vw,45px) var(--head);font-size:clamp(30px,3.2vw,45px);line-height:1.18;letter-spacing:-.05em;display:block}.stats span{display:block;font-size:14px;color:var(--mute);margin-top:5px}.stats em{color:var(--b);font-style:normal}.caution{font-size:14px;margin-top:16px;max-width:none}.caution a{color:var(--b);font-weight:600}
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr);gap:6%;margin-top:78px}aside{position:sticky;align-self:start;top:34px;max-height:94vh;overflow:auto}.index{margin-bottom:15px;color:var(--mute)}aside a{display:flex;gap:15px;align-items:baseline;padding:8px 0;font-size:14px;color:var(--mute)}aside a span{font:12px var(--mono);color:#707889}aside a.active,aside a.active span{color:var(--b);font-weight:700}aside a:last-child{margin-top:20px;border-top:1px solid var(--line);padding-top:19px}#jump{display:none}article{min-width:0;max-width:930px}section{scroll-margin-top:34px;padding:68px 0;border-bottom:1px solid var(--line)}article section:first-child{padding-top:0}h3{font-size:clamp(32px,3vw,46px);max-width:31ch;margin:14px 0 20px}h4{font-size:23px;margin:30px 0 12px;letter-spacing:-.028em}article p{font-size:17px}article p+p{margin-top:17px}.two{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:26px}.panel{background:var(--paper);padding:25px;border-radius:14px}.panel h4{margin:10px 0}.panel p,figcaption,.note{font-size:14px;line-height:1.6;color:var(--mute)}figcaption{margin-top:13px}video{background:var(--paper);border-radius:13px;aspect-ratio:auto}figure,.box{margin-top:26px}.box{padding:25px;border-radius:14px;border:1px solid var(--line)}.box h4{margin:0 0 6px}details{border-bottom:1px solid var(--line);padding:17px 0}summary{font-weight:600;cursor:pointer}details p{padding-top:10px;font-size:15px}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap}td,th{border-bottom:1px solid var(--line);padding:13px 14px;text-align:right;font-variant-numeric:tabular-nums}th{font-size:13px;color:var(--mute);background:var(--paper)}th:first-child,td:first-child{text-align:left}td:first-child{font-weight:600}.scroll{overflow:auto;margin:24px 0 14px}tr.chosen{background:#edf2ff;color:#183ec0}.segments{display:flex;gap:6px;flex-wrap:wrap}.segments button{padding:8px 12px}.controls{flex-wrap:wrap;margin:20px 0 12px}.legend{justify-content:flex-start;flex-wrap:wrap;margin:18px 0 6px;color:var(--mute);letter-spacing:0}.legend span:before{content:'';display:inline-block;height:9px;width:9px;border-radius:50%;margin-right:7px;background:var(--b)}.legend span+span:before{background:#151515}svg{width:100%;display:block;overflow:visible}.chart{margin-top:22px}.slider{width:100%;accent-color:var(--b);margin:0}.readout{font:14px/1.6 var(--mono);color:var(--ink);letter-spacing:-.02em;margin-top:8px}.compare{position:relative;aspect-ratio:16/9;overflow:hidden;background:#151515;border-radius:12px;isolation:isolate}.compare img{width:100%;position:absolute;inset:0}.compare #truth{clip-path:inset(0 calc(100% - var(--x)) 0 0)}.compare input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}.compare:focus-within{outline:3px solid var(--b)}.compare .handle{position:absolute;height:100%;left:var(--x);width:2px;background:white;pointer-events:none;box-shadow:0 0 3px #0008}.handle:before{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);width:38px;line-height:38px;border-radius:50%;background:white;text-align:center;box-shadow:0 0 8px #0004}.side{position:absolute;bottom:12px;left:12px;background:#151515de;color:white;font:12px var(--mono);padding:7px 10px;border-radius:5px;pointer-events:none}.right{left:auto;right:12px}.split{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.split strong{font:700 30px var(--head);letter-spacing:-.04em;display:block}.split small{color:var(--mute)}.band{height:12px;background:linear-gradient(to right,var(--b) 87.52%,#8ba4ff 87.52% 95.85%,#151515 95.85%);margin-top:24px;border-radius:4px}.callout{margin-top:24px;padding:5px 0 5px 20px;border-left:3px solid var(--b);font-size:17px;max-width:70ch}.links{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}footer{font-size:14px;padding:38px 0;color:var(--mute)}footer a{font-weight:600}#example{display:block;width:100%;max-height:430px;object-fit:contain;background:var(--paper);border-radius:9px}#errors{align-items:center}#errors .split{grid-template-columns:1fr 1fr}.micro{letter-spacing:0}strong{color:var(--ink)}.frame strong{color:white}
+@media(max-width:1024px){.wrap{width:calc(100% - 48px)}.hero{gap:3%}.layout{grid-template-columns:195px minmax(0,1fr);gap:4%}.frame .row{padding:9px 12px}.hero .actions{gap:14px}.previewbar strong{font-size:13px}.mock{padding:18px}.box{padding:19px}}
+@media(max-width:850px){.layout{display:block;margin-top:36px}aside{display:none}#jump{display:block;width:100%;margin-bottom:34px;position:sticky;top:4px;z-index:4;height:46px}.hero{grid-template-columns:1fr;gap:34px;padding:48px 0 36px}.mock{padding:28px}.hero .lead{max-width:52ch}.hero h1{font-size:96px}section{scroll-margin-top:65px}}
+@media(max-width:600px){.wrap{width:calc(100% - 40px)}header{height:65px}header nav{gap:14px;font-size:13px}.brand{font-size:24px}.flag{font-size:10px;padding:4px 6px}.hero h1{font-size:78px}.hero{padding:36px 0 30px;gap:28px}.lead{font-size:17px;margin:16px 0 22px}.mock{padding:12px;border-radius:15px}.kicker,.number{font-size:11px}.actions a{font-size:14px}.cta{padding:10px 14px;gap:12px}.stats{padding:22px 0}.stats>div{padding-left:9%}.stats strong{font-size:clamp(21px,6vw,29px)}.stats span,.caution{font-size:12px}.two{grid-template-columns:1fr}.panel,.box{padding:16px}.split strong{font-size:23px}.split small{font-size:12px}section{padding:46px 0}.segments button{font-size:12px;padding:8px 9px}article p{font-size:16px}.frame .micro{font-size:10px}.tags{margin-top:17px}.frame .row{gap:2px}.readout{font-size:12px}.previewbar{margin-top:12px}td,th{padding:11px 9px}.side{font-size:10px}.chart{margin:18px -6px 0}footer{font-size:12px}.arrows button{width:34px;height:34px}.hero .actions{gap:16px}}
+@media(max-width:395px){header nav a{display:none}.frame .row{font-size:9px}.hero h1{font-size:70px}.hero h2{font-size:25px}.kicker{letter-spacing:0}.kicker:before{width:13px}.previewbar strong{font-size:12px}.stats span{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}button,a{transition:color .18s,background .18s}}
+/* Icon sources: github.com/devicons/devicon (python-original, pytorch-original), github.com/ultralytics/assets (Ultralytics-logomark-color) */
+.tags{gap:9px}.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:9px;color:#151515;font:600 14px/1.3 Inter,Arial,sans-serif}.tag img{object-fit:contain;display:block}
+@media(max-width:600px){.tags{gap:7px}.tag{font-size:13px;gap:6px;padding:7px 10px}.tag img{width:19px;height:19px}}
+@media(max-width:365px){.tags{gap:5px}.tag{font-size:12px;padding:6px;gap:4px}.tag img{width:17px;height:17px}}
+/* Front-facing notebook, with the original media aspect ratios preserved. */
+.hero .mock{min-width:0;background:transparent;border-radius:0;padding:0;container-type:inline-size}
+.notebook{position:relative;width:100%;isolation:isolate;padding-bottom:1.4%}
+.notebook:before{content:"";position:absolute;z-index:-1;bottom:-1%;left:-2%;width:104%;height:7%;background:radial-gradient(ellipse,#10131b50 0%,#20293725 48%,transparent 70%);filter:blur(.48cqw)}
+.lid{width:87.4%;margin:auto;position:relative;padding:1.24% 1.18% 2.15%;border-radius:2.25cqw 2.25cqw .65cqw .65cqw;background:linear-gradient(113deg,#95989e,#ebedf1 14%,#888d92 46%,#dadbdd 77%,#8b9095 98%);box-shadow:0 0 0 .11cqw #73767a,0 .8cqw 2cqw #18223523}
+.lid:before{content:"";position:absolute;inset:.24cqw;border-radius:2.06cqw 2.06cqw .5cqw .5cqw;background:linear-gradient(120deg,#18191b,#060608 38%,#101012);box-shadow:inset 0 0 0 .11cqw #303134}
+.notebook .frame{position:relative;box-shadow:none;background:#171a21;border-radius:1.14cqw 1.14cqw 0 0;overflow:hidden}
+.notebook .frame .row{height:7.44cqw;padding:1.22cqw 2.15cqw 0;gap:0;background:#20232a}
+.notebook .frame .micro{font-size:clamp(8px,1.8cqw,13px);letter-spacing:0;color:#f7f8fa;white-space:nowrap}
+.notebook .row:before{content:"";position:absolute;top:-.06cqw;left:44.8%;width:10.4%;height:1.64cqw;background:radial-gradient(circle at center,#324158 0 .14cqw,#14191f .18cqw .3cqw,#09090b .34cqw);border-radius:0 0 .65cqw .65cqw}
+.notebook .camera{display:flex;align-items:center;background:#20232a;overflow:hidden;position:relative}
+.notebook .camera>img{width:75%;aspect-ratio:4/3;object-fit:contain}
+.notebook .camera .sensor{position:relative;width:75%;flex:none}
+.notebook .sensor>img{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.notebook .outline{border-width:max(1.4px,.35cqw)}
+.notebook .outline:before{font:600 max(7px,1.45cqw)/1.8 var(--mono);top:auto;bottom:100%;left:min(-1.4px,-.35cqw);padding:0 1cqw}
+.notebook .inset{position:static;width:25%;padding:1.35cqw;background:transparent;box-shadow:none}
+.notebook .inset img{width:100%;height:auto;border-radius:.5cqw}
+.notebook .inset small{color:#fff;font:500 clamp(8px,1.7cqw,12px)/1.45 var(--mono);padding:1.6cqw 0 0}
+.deck{position:relative;margin-top:-.54cqw;height:2.95cqw;background:linear-gradient(#fff9,transparent 12%,#0001 46%,#0003 71%,#0005 90%,#35373a 100%),linear-gradient(90deg,#696b70,#e1e4e7 .65%,#9b9da2 1.4%,#edeef2 3%,#bec0c6 12%,#e3e4e8 50%,#bec0c6 88%,#edeef2 97%,#9b9da2 98.6%,#e1e4e7 99.35%,#696b70);border-radius:.3cqw .3cqw 4.4cqw 4.4cqw / .3cqw .3cqw 2.2cqw 2.2cqw;box-shadow:0 .28cqw .22cqw #10141833}
+.deck:before{content:"";position:absolute;left:41.5%;top:0;width:17%;height:48%;border-radius:0 0 1.05cqw 1.05cqw;background:linear-gradient(90deg,#797b82,#bfc2c6 7%,#d1d3d7 49%,#bfc2c6 93%,#777b80);box-shadow:inset 0 -.14cqw .22cqw #71747a,inset 0 .1cqw .12cqw #6669}
+.deck:after{content:"";position:absolute;bottom:-.32cqw;left:8%;width:7%;height:.35cqw;background:#47474a;box-shadow:77cqw 0 #47474a;border-radius:0 0 .44cqw .44cqw}
+.hero .previewbar{margin:3cqw 6.3% 0}
+@media(max-width:600px){.hero .previewbar{margin:3cqw 0 0}.hero .mock{padding:0}.hero .previewbar strong{font-size:12px}}
+
+.notebook .screen{display:flex;align-items:center;width:100%;aspect-ratio:16/9;border:0;padding:0;background:#fafafa;cursor:zoom-in;border-radius:0}
+.notebook .frame #heroImg{width:100%;height:auto;aspect-ratio:auto;display:block}
+.screen:focus-visible{outline:3px solid #548ffc;outline-offset:-4px}
+#expanded{border:0;background:#17191e;color:white;padding:0;border-radius:12px;max-width:96vw;margin:auto;box-shadow:0 18px 60px #0005}
+#expanded::backdrop{background:#111827bf}
+#expanded img{display:block;max-width:96vw;max-height:80dvh;cursor:zoom-out}
+#expanded form{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;font-size:14px}
+#expanded button{background:none;color:white;border:none;font-size:24px;cursor:pointer;width:40px}
+#overlays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+#overlays img{width:100%;display:block;border-radius:8px;cursor:zoom-in}
+#overlays figcaption{font-size:13px;margin-top:6px}
+@media(max-width:650px){#overlays{grid-template-columns:1fr}}
+
+.hero h1{font-size:min(5.45vw,78px);white-space:nowrap;letter-spacing:-.063em}
+.hero h1 i{margin:0}.notebook .screen{aspect-ratio:1400/930}
+.notebook .frame .row{height:5.4cqw}
+#clip{aspect-ratio:auto;border-radius:12px;background:var(--paper)}
+#award img{display:block;width:100%;border-radius:12px;cursor:zoom-in}
+#award button{padding:0;border:0;background:transparent}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.65 var(--mono);padding:18px;border-radius:10px;background:#172033;color:#e1edff}
+#route{font:600 clamp(12px,1.6vw,17px)/1.6 var(--mono);overflow-wrap:anywhere;margin:22px 0 8px;color:var(--b)}
+#payload{max-height:360px;overflow:auto}
+#checks{margin-top:18px}
+#outcome{margin:18px 0 0}
+#award .two{align-items:center}
+@media(max-width:850px){.hero h1{font-size:min(11.4vw,78px)}}
+@media(max-width:600px){.tag{padding:5px 7px}.hero h1{font-size:11.4vw}.tags{gap:5px}.stats strong{font-size:clamp(18px,5vw,28px)}pre{font-size:11px;padding:12px}}
+
+:focus-visible{outline:3px solid #2458ff;outline-offset:4px}
+.finding{display:block;background:#f4f6fc;color:#171925;border-radius:16px;padding:clamp(20px,3vw,42px);min-width:0;text-decoration:none;line-height:1.5}
+.finding small{font:600 12px monospace;color:#425274;letter-spacing:.08em}
+.finding b{display:block;font:700 clamp(36px,4vw,62px)/1.12 Arial;letter-spacing:-.05em;color:#2458ff;margin:17px 0 10px}
+.finding span{display:block;font-size:16px;max-width:44ch}
+.finding strong,.outside{display:inline-block;margin-top:22px;font-size:15px;color:#204edc}
+.finding:hover strong,.outside:hover{text-decoration:underline}
+.finding .meter{display:flex;gap:4px;margin:20px 0 9px}
+.meter i{height:9px;background:#2656f8;flex:1;border-radius:3px}
+.meter i:last-child{background:#c5cde3}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*{transition:none!important;animation:none!important}}
+</style><style>
+ .screen #reel{display:block;width:100%;height:auto;aspect-ratio:auto;pointer-events:none}
+ .screen [hidden],.arrows [hidden]{display:none!important}
+ .hero .previewbar{margin-top:2.6cqw}
+ .hero .previewbar .arrows{gap:5px}
+ #togglePlay{font-size:14px;font-weight:bold}
+ .demoLinks{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 6.3% 0;font-size:13px;color:var(--mute)}
+ .demoLinks a,.demoLinks button,#cinema a{font:inherit;color:var(--b);font-weight:600}
+ .demoLinks button{background:none;border:0;padding:0}
+ #cinema{margin:auto;padding:0;border:0;background:#14171e;color:white;width:min(96vw,1440px);max-width:96vw;border-radius:14px}
+ #cinema::backdrop{background:#0c101bd6}
+ #cinema video{width:100%;height:auto;max-height:75dvh;aspect-ratio:auto;background:black}
+ #cinema form{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;font-size:14px}
+ #cinema button{background:none;color:#fff;border:none;font-size:24px;width:40px;height:40px}
+ #cinema footer{margin:0;padding:12px 16px;color:#ddd;font-size:13px}
+ #cinema a{color:#b1caff}
+ @media(max-width:600px){.demoLinks{margin:10px 0 0;font-size:12px}.hero .previewbar strong{line-height:1.3}.arrows button{width:32px;height:32px}}
+ </style></head>
+<body id="top"><div id="track"></div>
+<div class="rule"><header class="wrap"><a aria-label="Dahye Lee portfolio home" class="brand" href="index.html">dahye<span>.</span></a><nav><a href="#api">API</a><a href="#award">Award</a></nav></header></div>
+<main class="wrap">
+<section class="hero" data-name="Overview" id="overview">
+<div><div class="kicker">AI Backend　/　2026</div>
+<h1>Coding <i>Goling</i></h1><h2>Hints for coding practice</h2>
+<p class="lead">How much help should a learner get after a failed attempt? I built a FastAPI service that lets the client ask for a small clue, a stronger hint or a full solution.</p>
+<div class="actions"><a class="cta" href="#hint">Inspect a hint <span>↓</span></a><a href="#demo">Practice flow ↓</a></div>
+<div aria-label="Technology stack" class="tags"><span class="tag" title="Python"><img alt="" height="21" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij48bGluZWFyR3JhZGllbnQgaWQ9InB5dGhvbi1vcmlnaW5hbC1hIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjcwLjI1MiIgeTE9IjEyMzcuNDc2IiB4Mj0iMTcwLjY1OSIgeTI9IjExNTEuMDg5IiBncmFkaWVudFRyYW5zZm9ybT0ibWF0cml4KC41NjMgMCAwIC0uNTY4IC0yOS4yMTUgNzA3LjgxNykiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzVBOUZENCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzMwNjk5OCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYiIgZ3JhZGllbnRVbml0cz0idXNlclNwYWNlT25Vc2UiIHgxPSIyMDkuNDc0IiB5MT0iMTA5OC44MTEiIHgyPSIxNzMuNjIiIHkyPSIxMTQ5LjUzNyIgZ3JhZGllbnRUcmFuc2Zvcm09Im1hdHJpeCguNTYzIDAgMCAtLjU2OCAtMjkuMjE1IDcwNy44MTcpIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkQ0M0IiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNGRkU4NzMiLz48L2xpbmVhckdyYWRpZW50PjxwYXRoIGZpbGw9InVybCgjcHl0aG9uLW9yaWdpbmFsLWEpIiBkPSJNNjMuMzkxIDEuOTg4Yy00LjIyMi4wMi04LjI1Mi4zNzktMTEuOCAxLjAwNy0xMC40NSAxLjg0Ni0xMi4zNDYgNS43MS0xMi4zNDYgMTIuODM3djkuNDExaDI0LjY5M3YzLjEzN0gyOS45NzdjLTcuMTc2IDAtMTMuNDYgNC4zMTMtMTUuNDI2IDEyLjUyMS0yLjI2OCA5LjQwNS0yLjM2OCAxNS4yNzUgMCAyNS4wOTYgMS43NTUgNy4zMTEgNS45NDcgMTIuNTE5IDEzLjEyNCAxMi41MTloOC40OTFWNjcuMjM0YzAtOC4xNTEgNy4wNTEtMTUuMzQgMTUuNDI2LTE1LjM0aDI0LjY2NWM2Ljg2NiAwIDEyLjM0Ni01LjY1NCAxMi4zNDYtMTIuNTQ4VjE1LjgzM2MwLTYuNjkzLTUuNjQ2LTExLjcyLTEyLjM0Ni0xMi44MzctNC4yNDQtLjcwNi04LjY0NS0xLjAyNy0xMi44NjYtMS4wMDh6TTUwLjAzNyA5LjU1N2MyLjU1IDAgNC42MzQgMi4xMTcgNC42MzQgNC43MjEgMCAyLjU5My0yLjA4MyA0LjY5LTQuNjM0IDQuNjktMi41NiAwLTQuNjMzLTIuMDk3LTQuNjMzLTQuNjktLjAwMS0yLjYwNCAyLjA3My00LjcyMSA0LjYzMy00LjcyMXoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHBhdGggZmlsbD0idXJsKCNweXRob24tb3JpZ2luYWwtYikiIGQ9Ik05MS42ODIgMjguMzh2MTAuOTY2YzAgOC41LTcuMjA4IDE1LjY1NS0xNS40MjYgMTUuNjU1SDUxLjU5MWMtNi43NTYgMC0xMi4zNDYgNS43ODMtMTIuMzQ2IDEyLjU0OXYyMy41MTVjMCA2LjY5MSA1LjgxOCAxMC42MjggMTIuMzQ2IDEyLjU0NyA3LjgxNiAyLjI5NyAxNS4zMTIgMi43MTMgMjQuNjY1IDAgNi4yMTYtMS44MDEgMTIuMzQ2LTUuNDIzIDEyLjM0Ni0xMi41NDd2LTkuNDEySDYzLjkzOHYtMy4xMzhoMzcuMDEyYzcuMTc2IDAgOS44NTItNS4wMDUgMTIuMzQ4LTEyLjUxOSAyLjU3OC03LjczNSAyLjQ2Ny0xNS4xNzQgMC0yNS4wOTYtMS43NzQtNy4xNDUtNS4xNjEtMTIuNTIxLTEyLjM0OC0xMi41MjFoLTkuMjY4ek03Ny44MDkgODcuOTI3YzIuNTYxIDAgNC42MzQgMi4wOTcgNC42MzQgNC42OTIgMCAyLjYwMi0yLjA3NCA0LjcxOS00LjYzNCA0LjcxOS0yLjU1IDAtNC42MzMtMi4xMTctNC42MzMtNC43MTkgMC0yLjU5NSAyLjA4My00LjY5MiA0LjYzMy00LjY5MnoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAgMTAuMjYpIi8+PHJhZGlhbEdyYWRpZW50IGlkPSJweXRob24tb3JpZ2luYWwtYyIgY3g9IjE4MjUuNjc4IiBjeT0iNDQ0LjQ1IiByPSIyNi43NDMiIGdyYWRpZW50VHJhbnNmb3JtPSJtYXRyaXgoMCAtLjI0IC0xLjA1NSAwIDUzMi45NzkgNTU3LjU3NikiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNCOEI4QjgiIHN0b3Atb3BhY2l0eT0iLjQ5OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdGN0Y3RiIgc3RvcC1vcGFjaXR5PSIwIi8+PC9yYWRpYWxHcmFkaWVudD48cGF0aCBvcGFjaXR5PSIuNDQ0IiBmaWxsPSJ1cmwoI3B5dGhvbi1vcmlnaW5hbC1jKSIgZD0iTTk3LjMwOSAxMTkuNTk3YzAgMy41NDMtMTQuODE2IDYuNDE2LTMzLjA5MSA2LjQxNi0xOC4yNzYgMC0zMy4wOTItMi44NzMtMzMuMDkyLTYuNDE2IDAtMy41NDQgMTQuODE1LTYuNDE3IDMzLjA5Mi02LjQxNyAxOC4yNzUgMCAzMy4wOTEgMi44NzIgMzMuMDkxIDYuNDE3eiIvPjwvc3ZnPgo=" width="21"/>Python</span>
+<span class="tag"><svg aria-hidden="true" height="21" viewbox="0 0 24 24" width="21"><circle cx="12" cy="12" fill="#009688" r="11.6"></circle><path d="M13.7 2.6 5.4 13h5.4l-.9 8.4 8.7-11.1h-5.7Z" fill="white"></path></svg>FastAPI</span>
+<span class="tag"><svg aria-hidden="true" height="21" viewbox="0 0 24 24" width="21"><path d="M1 5h22v2H1zM3 9h4v14H3z" fill="#009fe3"></path><path d="M8 9h4v11H8z" fill="#c7d302"></path><path d="M13 9h4v8h-4z" fill="#f0ad00"></path><path d="M18 9h4v5h-4z" fill="#c52d42"></path></svg>pytest</span></div></div>
+<div><a class="finding" href="#hint"><small>API CHECK · MOCK PROVIDER</small><b>1 → 3</b><span>The learner asked for level 1. The model returned level 3. Both values pass a range check.</span><strong>Inspect the mismatch →</strong></a><a class="outside" href="https://youtu.be/oh5TASmu1HY" rel="noopener noreferrer" target="_blank">Team demo on YouTube ↗</a></div>
+
+
+</section>
+<div class="stats"><div><strong>5</strong><span>POST endpoints</span></div><div><strong>3</strong><span>Hint levels</span></div><div><strong>15 <em>/ 15</em></strong><span>Mock tests passed</span></div></div>
+<p class="caution">Our team won the Grand Prize at the 2026 Gyeongbuk SWgo Hackathon. <a href="#award">View the award ↓</a></p>
+<div class="layout"><aside><div class="index">On this page</div><nav id="nav"></nav><a href="#top">↑　Back to top</a></aside>
+<select aria-label="Jump to chapter" id="jump"></select>
+<article>
+<section data-name="My contribution" id="role"><div class="number">02 / My contribution</div><h3>What happens after a wrong answer?</h3>
+<p>A failed check tells the learner that their output differs from the target. Showing the entire solution at that point can take away their chance to fix it themselves.</p>
+<div class="two"><div class="panel"><span class="meta">TEAM PROJECT</span><h4>The practice flow</h4><p>Our team designed a way to solve an exercise, check the result, ask for help and try a related problem.</p></div>
+<div class="panel"><span class="meta blue">MY WORK</span><h4>The Python service</h4><p>I wrote four FastAPI routers, the services behind them, Pydantic request and response models, and separate prompts for five tasks.</p></div></div></section>
+<section data-name="Practice flow" id="demo"><div class="number">03 / Practice flow</div><h3>After a failed attempt</h3><p>The learner runs a Python solution, compares the output with the expected text and opens the feedback panel. The team recording shows the interface. I could not verify whether the submitted client called the live service.</p></section>
+<section data-name="Hint validation" id="hint"><div class="number">04 / Hint validation</div><h3>A valid level can still be the wrong one</h3>
+<p>For a problem about summing the integers from 1 to N, the client asks for a level 1 clue. The prompt calls for a concept without code. Level 2 can suggest a step, while level 3 can get close to a solution.</p><p>A level 1 response can still reveal the answer in its text. Checking the level catches a routing error, but evaluating the clue itself requires reviewing its content.</p>
+<p>Pydantic can check that the returned level falls between 1 and 3. The follow-up implementation also compares the returned value with the original request.</p>
+<div class="box"><h4>Requested level 1</h4><p class="note">Switch between two recorded mock test cases.</p>
+<div class="segments" id="checks"><button>Returned level 3</button><button>Returned level 1</button></div>
+<div aria-live="polite" class="callout" id="outcome"></div></div>
+<pre>if hint.hint_level != request.hint_level:
+    raise InvalidModelResponse(
+        "The model returned a different hint level."
+    )</pre>
+<p class="note">Local follow-up · hint_service.py. This check catches a mismatched label. A hint labeled 1 could still reveal too much in its text.</p></section>
+<section data-name="API explorer" id="api"><div class="number">05 / API explorer</div><h3>Five requests a client can make</h3>
+<p>FastAPI validates each request with Pydantic. The task service combines the exercise context with a prompt, asks OpenAI for JSON and validates the response before returning it.</p>
+<div class="box"><div class="segments" id="routes"><button>Exercise</button><button>Similar exercise</button><button>Hint</button><button>Solution</button><button>Error review</button></div>
+<div id="route"></div><div class="segments" id="modes"><button>Valid request</button><button>Empty object</button></div>
+<pre aria-live="polite" id="payload" tabindex="0"></pre><p class="note">Saved local HTTP checks · synthetic fields and a mocked provider. Switching examples makes no network requests.</p></div>
+<div class="links"><button id="download">Download recorded checks · JSON ↓</button></div></section>
+<section data-name="Test results" id="results"><div class="number">06 / Test results</div><h3>What the tests established</h3>
+<div class="two"><div class="panel"><span class="meta blue">15 PASSED</span><h4>Problem and hint tests</h4><p>The local pytest suite covered problem and hint behavior, including mismatched levels, malformed JSON and provider failures.</p></div>
+<div class="panel"><span class="meta blue">5 ROUTES × 2 INPUTS</span><h4>Separate HTTP checks</h4><p>Each route returned 200 for a valid synthetic request and 422 for an empty object. The provider mock ran once per pair.</p></div></div>
+<p>The synthetic examples came from the same schemas the server uses. They show how the API handles those inputs. They cannot measure whether generated exercises are correct or whether students learn more.</p>
+<details><summary>Implementation history</summary><p>Commit 96e2e4f contains the initial routers and services. The local follow-up includes changes to hint handling and a separate hint test file. The test totals refer to that local version.</p></details></section>
+<section data-name="Team award" id="award"><div class="number">07 / Team award</div><h3>Grand Prize</h3>
+<div class="two"><img alt="Team with the Grand Prize sign" src="eac63cbd727151.jpg" style="width:100%;border-radius:12px"/><div><h4>2026 Gyeongbuk SWgo Hackathon</h4><p>Our team received the Grand Prize for Coding Goling. My contribution was the Python service behind the coding practice API.</p></div></div></section>
+<section data-name="Next steps" id="nextsteps"><div class="number">08 / Next steps</div><h3>Would a small hint still leave room to think?</h3>
+<p>I would first trace a hint click in the submitted build to a server request ID. Then I would review hints for the same exercise at all three levels, checking for factual errors, full answers and whether each step gives the learner a useful next move.</p></section>
+</article></div>
+<footer><span>Dahye Lee　 /　 Coding Goling</span><a href="#top">Back to top ↑</a></footer>
+</main>
+<script>const D={"audit": {"scope": "Synthetic Demo. Provider mocked. Second request body is {}.", "results": [{"path": "/ai/problems/generate", "request": {"language": "synthetic", "concept": "synthetic", "difficulty": "synthetic"}, "mock": {"title": "synthetic", "description": "synthetic", "input_description": "synthetic", "output_description": "synthetic", "constraints": ["synthetic"], "sample_input": "synthetic", "sample_output": "synthetic", "difficulty": "synthetic", "concepts": ["synthetic"], "test_cases": [{"input": "synthetic", "output": "synthetic"}], "solution_code": "synthetic", "explanation": "synthetic"}, "empty": {"detail": [{"type": "missing", "loc": ["body", "language"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "concept"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "difficulty"], "msg": "Field required", "input": {}}]}, "status": [200, 422]}, {"path": "/ai/problems/generate-similar", "request": {"language": "synthetic", "original_problem_title": "synthetic", "original_problem_description": "synthetic", "difficulty": "synthetic"}, "mock": {"title": "synthetic", "description": "synthetic", "input_description": "synthetic", "output_description": "synthetic", "constraints": ["synthetic"], "sample_input": "synthetic", "sample_output": "synthetic", "difficulty": "synthetic", "concepts": ["synthetic"], "test_cases": [{"input": "synthetic", "output": "synthetic"}], "solution_code": "synthetic", "explanation": "synthetic"}, "empty": {"detail": [{"type": "missing", "loc": ["body", "language"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "original_problem_title"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "original_problem_description"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "difficulty"], "msg": "Field required", "input": {}}]}, "status": [200, 422]}, {"path": "/ai/hints/generate", "request": {"problem_title": "synthetic", "problem_description": "synthetic", "language": "synthetic"}, "mock": {"hint": "synthetic", "hint_level": 1}, "empty": {"detail": [{"type": "missing", "loc": ["body", "problem_title"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "problem_description"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "language"], "msg": "Field required", "input": {}}]}, "status": [200, 422]}, {"path": "/ai/solutions/generate", "request": {"language": "synthetic", "problem_title": "synthetic", "problem_description": "synthetic"}, "mock": {"solution_code": "synthetic", "explanation": "synthetic", "time_complexity": "synthetic", "space_complexity": "synthetic"}, "empty": {"detail": [{"type": "missing", "loc": ["body", "language"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "problem_title"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "problem_description"], "msg": "Field required", "input": {}}]}, "status": [200, 422]}, {"path": "/ai/wrong-notes/analyze", "request": {"language": "synthetic", "problem_title": "synthetic", "problem_description": "synthetic", "user_code": "synthetic"}, "mock": {"mistake_summary": "synthetic", "concepts_to_review": ["synthetic"], "feedback": "synthetic", "recommended_hint": "synthetic", "similar_problem_request": {"concept": "synthetic", "difficulty": "synthetic"}, "extra": null}, "empty": {"detail": [{"type": "missing", "loc": ["body", "language"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "problem_title"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "problem_description"], "msg": "Field required", "input": {}}, {"type": "missing", "loc": ["body", "user_code"], "msg": "Field required", "input": {}}]}, "status": [200, 422]}]}},$=id=>document.getElementById(id),chapters=[...document.querySelectorAll('section')],pad=n=>String(n).padStart(2,'0')
+chapters.forEach((s,i)=>{let a=document.createElement('a');a.href='#'+s.id;a.innerHTML='<span>'+pad(i+1)+'</span>'+s.dataset.name;$('nav').append(a);$('jump').add(new Option(pad(i+1)+' / '+s.dataset.name,s.id))})
+function scrollspy(){const current=chapters.filter(e=>e.getBoundingClientRect().top<innerHeight*.32).pop()||chapters[0];[...$('nav').children].forEach(a=>a.classList.toggle('active',a.hash=='#'+current.id));$('jump').value=current.id;$('track').style.width=100*scrollY/(document.documentElement.scrollHeight-innerHeight)+'%'}
+$('jump').onchange=()=>location.hash=$('jump').value;addEventListener('scroll',scrollspy,{passive:true});scrollspy()
+function group(id,fn,init=0){
+ const buttons=[...$(id).children]
+ function pick(i){buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));fn(i)}
+ buttons.forEach((b,i)=>b.onclick=()=>pick(i));pick(init)
+}
+group('checks',i=>$('outcome').textContent=i?'HTTP 200 · The returned level matches the request. The service accepts the hint.':'HTTP 502 · Level 3 passes the range check, but the service rejects it because the learner asked for level 1.')
+let route=2,mode=0
+function render(){
+ const r=D.audit.results[route]
+ $('route').textContent='POST '+r.path
+ $('payload').textContent='Request\n'+JSON.stringify(mode?{}:r.request,null,2)+'\n\nHTTP '+r.status[mode]+'\n'+JSON.stringify(mode?r.empty:r.mock,null,2)
+ $('payload').scrollTop=0
+}
+group('routes',i=>{route=i;render()},2);group('modes',i=>{mode=i;render()})
+function save(file,text){const a=document.createElement('a');a.download=file;a.href=URL.createObjectURL(new Blob([text],{type:file.endsWith('json')?'application/json':'text/csv'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+$('download').onclick=()=>save('Coding-Goling-HTTP.json',JSON.stringify(D.audit,null,2))
+</script></body></html>
